@@ -1,0 +1,13 @@
+services:
+  web:
+    build: "."
+    restart: on-failure
+    ports:
+      - "${PORT}:80"
+  mysql:
+    image: 'mysql'
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+    volumes:
+      - ./var/lib/mysql:/var/lib/mysql
