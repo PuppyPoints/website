@@ -47,9 +47,9 @@
     }
 
     button[type="submit"] {
-      background-color: rgb(68, 177, 68);
+      background-color: rgb(214, 129, 210);
       color: white;
-      padding: 6px;
+      padding: 8px;
       border-radius: 6px;
       border: none;
       outline: none;
@@ -57,7 +57,7 @@
     }
 
     button[type="submit"]:hover {
-      background-color: rgb(51, 133, 51);
+      background-color: rgb(212, 106, 207);
       transition: 0.25s;
       cursor: pointer;
     }
@@ -72,20 +72,24 @@
       <hr class="full">
       <div id="register-body">
         <form action="/register" method="post">
-          <div style="display: flex; flex-direction: row;">
+          <div style="display: flex; flex-direction: row; position: relative;">
             <div style="display: flex; flex-direction: column; margin-right: auto; gap: 5px;">
-              <input name="email" type="email" placeholder="Email">
-              <input name="password" type="password" placeholder="Password">
-              <input name="dob" type="text" placeholder="Date of Birth">
+              <input autocomplete="off" name="email" type="email" placeholder="Email">
+              <input autocomplete="off" name="password" type="password" placeholder="Password">
+              <input autocomplete="off" name="dob" type="text" placeholder="Date of Birth">
+            </div>
+            <div style="position: absolute; left: 45%; top: 20%;">
+              <img src="https://www.svgrepo.com/show/103325/pawprint.svg" width="48" alt="🐾" title="Pawbs">
             </div>
             <div style="display: flex; flex-direction: column; margin-left: auto; gap: 5px;">
-              <input name="dname" type="text" placeholder="Display Name">
-              <input name="pname" type="text" placeholder="Profile Name">
-              <input name="pronouns" type="text" placeholder="Pronouns">
-              <input name="species" type="text" placeholder="Species">
+              <input autocomplete="off" name="dname" type="text" placeholder="Display Name">
+              <input autocomplete="off" name="pname" type="text" placeholder="Profile Name">
+              <input autocomplete="off" name="pronouns" type="text" placeholder="Pronouns">
+              <input autocomplete="off" name="species" type="text" placeholder="Species">
             </div>
           </div>
 
+          <p style="font-size: smaller; font-weight: bolder;">All of your information will be encrypted, and will not be sold.</p>
           <div style="display: flex; justify-content: center; align-items: center;">
             <button type="submit">Register</button>
           </div>
