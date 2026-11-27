@@ -1,0 +1,166 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+  background-color: #757575;
+  font-family: sans-serif;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+  padding: 2rem;
+  gap: 20px;
+}
+
+.sidebar {
+  background-color: #ffffff;
+  width: 220px;
+  min-width: 220px;
+  padding: 20px 15px;
+  border-radius: 0.589rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  font-size: large;
+  font-weight: bolder;
+}
+
+.sidebar-header h2 {
+  margin: 0;
+}
+
+.sidebar hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #ccc;
+  margin-bottom: 20px;
+}
+
+hr.full {
+  position: relative;
+  left: -15px;
+  width: calc(100% + 30px);
+}
+
+.nav-link {
+  display: block;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  color: #333;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.25s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: rgb(0, 0, 0);
+  color: white;
+}
+
+main {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 0.589rem;
+  flex: 1;
+  min-width: 0;
+}
+
+main div.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+main div.header h1 {
+  margin: 0;
+}
+
+main div.header p {
+  color: #757575;
+  margin-bottom: 0;
+}
+
+.paw {
+  width: 48px;
+}
+
+.points-card {
+  background-color: rgb(194, 58, 58);
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 25px;
+}
+
+.points-card h2 {
+  margin: 0 0 8px;
+}
+
+.points {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.content-card {
+  background-color: #f5f5f5;
+  padding: 18px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.content-card h3 {
+  margin-top: 0;
+}
+
+input {
+  padding: 4px;
+  border: 1px 'solid' black;
+}
+
+button[type="submit"] {
+  background-color: rgb(214, 129, 210);
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  transition: 0.25s;
+}
+
+button[type="submit"]:hover {
+  background-color: rgb(212, 106, 207);
+  transition: 0.25s;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+  .container {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .nav-link {
+    margin: 0;
+  }
+}
