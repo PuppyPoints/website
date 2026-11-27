@@ -15,7 +15,7 @@ async function bootServer() {
     if (!app) throw new Error('Could not build server');
 
     app.get('/', async function (req, res) {
-      res.render('dashboard');
+      res.sendStatus(200);
     });
 
     app.all('/register', register);
