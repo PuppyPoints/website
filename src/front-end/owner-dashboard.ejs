@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PuppyPoints - Owner Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>PuppyPoints</h2>
+      </div>
+      <hr class="full">
+      <nav>
+        <a href="/activity" class="nav-link active">Activity</a>
+        <a href="/pets" class="nav-link">My Pets</a>
+        <a href="/shop" class="nav-link">Shop</a>
+        <a href="/settings" class="nav-link">Settings</a>
+      </nav>
+    </aside>
+    <main class="dashboard">
+      <div class="header">
+        <div>
+          <h1>Owner Dashboard</h1>
+          <p>Manage your pets and their PuppyPoints!</p>
+        </div>
+        <img class="paw" src="https://www.svgrepo.com/show/103325/pawprint.svg" alt="Paw print" />
+      </div>
+      <hr>
+
+      <% if (error) { %>
+        <p class="error"><%= error %></p>
+      <% } %>
+
+      <div class="content-card">
+        <h3>Your Pets</h3>
+
+        <% if (pets.length === 0) { %>
+          <p>You haven't registered any pets yet.</p>
+        <% } else { %>
+          <div class="pet-list">
+            <% pets.forEach(pet => { %>
+              <div class="pet-item">
+                <div>
+                  <strong><%= pet.dname %></strong>
+                  <p><%= pet.species %></p>
+                  <p><strong><%= pet.points %> PP</strong></p>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="content-card">
+        <h3>Register a New Pet</h3>
+        <p>Add another pet to your PuppyPoints account.</p>
+
+        <form action="/owner/pets/register" method="POST">
+          <div class="form-fields">
+            <input type="text" name="dname" placeholder="Pet Display Name" required>
+            <input type="text" name="species" placeholder="Species" required>
+            <input type="text" name="pronouns" placeholder="Pronouns">
+            <button type="submit">Register Pet</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="content-card">
+        <h3>Manage Pet Points</h3>
+        <p>Give points to your pets or revoke points when necessary.</p>
+
+        <form action="/owner/points" method="POST">
+          <div class="form-fields">
+            <label for="pet">Select a Pet</label>
+            <select name="petId" id="pet" required>
+              <option value="">Choose a pet...</option>
+              <% pets.forEach(pet => { %>
+                <option value="<%= pet._id %>">
+                  <%= pet.dname %> - <%= pet.points %> PP
+                </option>
+              <% }) %>
+            </select>
+            <label for="amount">Points</label>
+            <input type="number" id="amount" name="amount" placeholder="Amount of points" min="1" required>
+            <label for="action">Action</label>
+            <select name="action" id="action" required>
+              <option value="give">Give Points</option>
+              <option value="revoke">Revoke Points</option>
+            </select>
+            <button type="submit">Apply Points</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

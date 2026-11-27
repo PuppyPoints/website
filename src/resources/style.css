@@ -143,6 +143,58 @@ button[type="submit"]:hover {
   cursor: pointer;
 }
 
+.error {
+  color: orangered;
+  font-weight: bold;
+}
+
+.pet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pet-item {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 15px;
+}
+
+.pet-item p {
+  margin: 5px 0;
+  color: #757575;
+}
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-fields input,
+.form-fields select {
+  padding: 10px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  font-family: sans-serif;
+  width: 100%;
+}
+
+.form-fields label {
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.form-fields button {
+  align-self: flex-start;
+  margin-top: 5px;
+}
+
+.form-fields button:hover {
+  cursor: pointer;
+}
+
 @media (max-width: 650px) {
   .container {
     flex-direction: column;
