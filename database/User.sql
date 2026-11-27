@@ -1,0 +1,14 @@
+create table if not exists `users` (
+    `id`          int not null primary key auto_increment,
+    `uid`         varchar(255) not null,
+    `pname`       varchar(32) not null,
+    `dname`       varchar(32) default null,
+    `pronouns`    varchar(32) default null,
+    `species`     varchar(32) default null,
+    `email`       varchar(255) not null,
+    `password`    varchar(255) not null,
+    `dob`         datetime not null,
+
+    index(`id`),
+    index(`uid`)
+)

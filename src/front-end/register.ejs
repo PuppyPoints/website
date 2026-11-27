@@ -71,6 +71,9 @@
       </div>
       <hr class="full">
       <div id="register-body">
+        <% if (error) { %>
+          <p style="color: orangered; font-weight: bold;"><%= error %></p>
+        <% } %>
         <form action="/register" method="post">
           <div style="display: flex; flex-direction: row; position: relative;">
             <div style="display: flex; flex-direction: column; margin-right: auto; gap: 5px;">
