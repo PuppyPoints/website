@@ -1,11 +1,16 @@
 import dotenv from 'dotenv'; dotenv.config();
 import server from './server';
 import register from './pages/register';
+import { createDatabaseConnection } from './utils/SQL';
 
 bootServer();
 
+if (!process.env.DB_USER) throw new Error(`Missing required env variable: DB_USER!`);
+if (!process.env.DB_PASSWORD) throw new Error(`Missing required env variable: DB_PASSWORD!`);
+
 async function bootServer() {
   try {
+    await createDatabaseConnection()
     const app = await server();
     if (!app) throw new Error('Could not build server');
 
