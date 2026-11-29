@@ -15,7 +15,13 @@ async function bootServer() {
     if (!app) throw new Error('Could not build server');
 
     app.get('/', async function (req, res) {
-      res.sendStatus(200);
+      if ((req.query.q?.toString() || '') === 'owner') {
+        res.render('owner-dashboard', { pets: [], error: null, success: null });
+      } else if ((req.query.q?.toString() || '') === 'pet') {
+        res.render('pet-dashboard', { pets: [], error: null, success: null });
+      } else {
+        res.sendStatus(405);
+      }
     });
 
     app.all('/register', register);
