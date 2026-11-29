@@ -1,0 +1,93 @@
+div.container {
+  padding: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+div.register {
+  background-color: #ffffff;
+  padding: 15px;
+  border-radius: 0.589rem;
+  width: 450px;
+}
+
+#register-header {
+  font-size: large;
+  font-weight: bolder;
+  text-align: center;
+}
+
+#register-header h1 {
+  margin: 0;
+}
+
+div#pawprint {
+  position: absolute;
+  left: 44%;
+  top: 20%;
+}
+
+div.register-row {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  position: relative;
+}
+
+div.register-col-r {
+  display: flex;
+  flex-direction: column;
+  margin-right: auto;
+  gap: 5px;
+}
+
+div.register-col-l {
+  display: flex;
+  flex-direction: column;
+  margin-left: auto;
+  gap: 5px;
+}
+
+hr.mobile-seperator {
+  display: none;
+}
+
+@media (max-width: 485px) {
+  div.register {
+    width: 250px;
+  }
+
+  #register-header {
+    text-align: left;
+    font-size: medium;
+  }
+
+  div#pawprint {
+    position: absolute;
+    left: 85%;
+    top: -64px;
+  }
+
+  div.register-row {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  div.register-col-l {
+    margin-top: 10px;
+    margin-left: unset;
+  }
+
+  div.register-col-r {
+    margin-right: unset;
+  }
+
+  hr.mobile-seperator {
+    display: inline;
+    flex-grow: 1;
+    width: 100%;
+  }
+}
