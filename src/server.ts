@@ -1,5 +1,6 @@
 import express from 'express';
 import path from 'path';
+import cookieParser from 'cookie-parser';
 
 async function buildServer(): Promise<express.Express | null> {
   try {
@@ -13,6 +14,7 @@ async function buildServer(): Promise<express.Express | null> {
     app.use(express.urlencoded({ extended: false }));
     app.use(express.json());
     app.use(express.static('./src/resources'));
+    app.use(cookieParser());
 
     return app;
   } catch (e) {

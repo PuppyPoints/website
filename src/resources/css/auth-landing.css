@@ -91,3 +91,71 @@ hr.mobile-seperator {
     width: 100%;
   }
 }
+
+div.login {
+  background-color: #ffffff;
+  padding: 15px;
+  border-radius: 0.589rem;
+  width: 350px;
+}
+
+#login-header {
+  font-size: large;
+  font-weight: bolder;
+  text-align: center;
+}
+
+#login-header h1 {
+  margin: 0;
+}
+
+div#login-pawprint {
+  position: absolute;
+  left: 73%;
+  top: 5%;
+}
+
+div#login-register {
+  position: absolute;
+  bottom: -136%;
+  left: 58%;
+  height: 100%;
+  width: 100%;
+  color: black;
+}
+
+div#login-register a {
+  color: black;
+}
+
+div#login-submit {
+  margin-top: 15px;
+  position: relative;
+  left: 20%;
+  width: 20%;
+}
+
+@media (max-width: 400px) {
+  #login-header {
+    text-align: left;
+  }
+
+  div.login {
+    width: 300px
+  }
+
+  div#login-pawprint {
+    position: absolute;
+    left: 80%;
+    top: -64px;
+  }
+
+  div#login-submit {
+    left: 0;
+  }
+
+  div#login-register {
+    left: 50%;
+    /* bottom: -108%; */
+  }
+}

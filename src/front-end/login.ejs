@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PuppyPoints - Registration</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/auth-landing.css">
+</head>
+<body>
+  <div class="container">
+    <div class="login">
+      <div id="login-header">
+        <h1>Login</h1>
+      </div>
+      <hr class="full">
+      <div id="login-body">
+        <% if (error) { %>
+          <p style="color: orangered; font-weight: bold;"><%= error %></p>
+        <% } %>
+        <form action="/login" method="post">
+          <div style="display: flex; flex-direction: row; position: relative;">
+            <div style="display: flex; flex-direction: column; margin-right: auto; gap: 5px;">
+              <input autocomplete="off" name="email" type="email" placeholder="Email">
+              <input autocomplete="off" name="password" type="password" placeholder="Password">
+            </div>
+            <div id="login-pawprint">
+              <img src="https://www.svgrepo.com/show/103325/pawprint.svg" width="48" alt="🐾" title="Pawbs">
+            </div>
+            <div id="login-register">
+              <small><a href="/register">Don't have an account?</a></small>
+            </div>
+          </div>
+
+          <div id="login-submit">
+            <button type="submit">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

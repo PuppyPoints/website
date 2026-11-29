@@ -1,7 +1,9 @@
 import dotenv from 'dotenv'; dotenv.config();
 import server from './server';
 import register from './pages/register';
+import login from './pages/login';
 import { createDatabaseConnection } from './utils/SQL';
+import { getAccount } from './utils/AccountManager';
 
 bootServer();
 
@@ -20,11 +22,14 @@ async function bootServer() {
       } else if ((req.query.q?.toString() || '') === 'pet') {
         res.render('pet-dashboard', { pets: [], error: null, success: null });
       } else {
+        const account = await getAccount(req.cookies.sessionId?.toString().trim() || null);
+        if (account === null) return res.redirect('/login');
         res.sendStatus(405);
       }
     });
 
     app.all('/register', register);
+    app.all('/login', login);
 
     app.listen(parseInt(process.env.PORT?.toString().trim() || '8080'), () => console.log('PuppyPoints server is online'))
   } catch (e) {
