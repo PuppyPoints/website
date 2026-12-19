@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PuppyPoints - Setup</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/setup.css">
+</head>
+<body>
+  <div class="container">
+    <main class="dashboard">
+      <div class="header">
+        <div>
+          <h1>Profile Setup</h1>
+        </div>
+        <img class="paw" src="https://www.svgrepo.com/show/103325/pawprint.svg" alt="Paw print" />
+      </div>
+      <hr class="full">
+      <h1>Welcome, <%= account.dname %></h1>
+      <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Atque autem libero minus tenetur quos error, harum sunt. Modi voluptas quas repellendus non sed, inventore natus commodi fugit eaque perferendis est!</p>
+      <h2>Which are you?</h2>
+      <div class="role-select">
+        <div class="role-select-body">
+          <div id="role-select-card-owner" class="content-card">
+            <div class="content-card-header">
+              <img src="/imgs/owner.webp" alt="owner.webp" />
+            </div>
+            <p>Owner</p>
+          </div>
+          <div id="role-select-card-pet" class="content-card">
+            <div class="content-card-header">
+              <img src="/imgs/pet.webp" alt="pet.webp" />
+            </div>
+            <p>Pet</p>
+          </div>
+        </div>
+      </div>
+      <br>
+      <div class="next-button">
+        <button type="submit" id="next">Next →</button>
+      </div>
+    </main>
+  </div>
+  <script src="/js/setup.js"></script>
+</body>
+</html>

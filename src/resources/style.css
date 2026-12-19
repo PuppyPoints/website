@@ -124,7 +124,8 @@ main div.header p {
 
 input {
   padding: 4px;
-  border: 1px 'solid' black;
+  border: 1px solid gray;
+  border-radius: 5px;
 }
 
 button[type="submit"] {
