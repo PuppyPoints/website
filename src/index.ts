@@ -4,6 +4,7 @@ import register from './pages/register';
 import login from './pages/login';
 import { createDatabaseConnection } from './utils/SQL';
 import { getAccount } from './utils/AccountManager';
+import { setupOwnerRoute } from './pages/setup';
 
 bootServer();
 
@@ -24,15 +25,23 @@ async function bootServer() {
       } else {
         const account = await getAccount(req.cookies.sessionId?.toString().trim() || null);
         if (account === null) return res.redirect('/login');
-
-        res.render('setup', {
-          account,
-        });
+        if (account.setup === false) {
+          res.render('setup', {
+            account,
+          });
+        } else {
+          res.render('owner-dashboard', {
+            account,
+            error: null,
+            pets: [],
+          });
+        }
       }
     });
 
     app.all('/register', register);
     app.all('/login', login);
+    app.all('/setup/owner', setupOwnerRoute);
 
     app.listen(parseInt(process.env.PORT?.toString().trim() || '8080'), () => console.log('PuppyPoints server is online'));
   } catch (e) {

@@ -17,24 +17,31 @@
         <img class="paw" src="https://www.svgrepo.com/show/103325/pawprint.svg" alt="Paw print" />
       </div>
       <hr class="full">
-      <h1>Welcome, <%= account.dname %></h1>
-      <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Atque autem libero minus tenetur quos error, harum sunt. Modi voluptas quas repellendus non sed, inventore natus commodi fugit eaque perferendis est!</p>
-      <h2>Which are you?</h2>
-      <div class="role-select">
-        <div class="role-select-body">
-          <div id="role-select-card-owner" class="content-card">
-            <div class="content-card-header">
-              <img src="/imgs/owner.webp" alt="owner.webp" />
+      <div id="roleSelect">
+        <h1>Welcome, <%= account.dname %></h1>
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Atque autem libero minus tenetur quos error, harum sunt. Modi voluptas quas repellendus non sed, inventore natus commodi fugit eaque perferendis est!</p>
+        <h2>Which are you?</h2>
+        <div class="role-select">
+          <div class="role-select-body">
+            <div id="role-select-card-owner" class="content-card">
+              <div class="content-card-header">
+                <img src="/imgs/owner.webp" alt="owner.webp" />
+              </div>
+              <p>Owner</p>
             </div>
-            <p>Owner</p>
-          </div>
-          <div id="role-select-card-pet" class="content-card">
-            <div class="content-card-header">
-              <img src="/imgs/pet.webp" alt="pet.webp" />
+            <div id="role-select-card-pet" class="content-card">
+              <div class="content-card-header">
+                <img src="/imgs/pet.webp" alt="pet.webp" />
+              </div>
+              <p>Pet</p>
             </div>
-            <p>Pet</p>
           </div>
         </div>
+      </div>
+      <div id="petSubRegister" style="display: none;">
+        <form method="post" action="/adopt">
+          <input type="text" name="invc" placeholder="Invite Code: XXXXXX" />
+        </form>
       </div>
       <br>
       <div class="next-button">

@@ -9,6 +9,7 @@ export type Account = {
   species: string | null,
   email: string,
   password: string,
+  setup: boolean,
   dob: Date,
 };
 

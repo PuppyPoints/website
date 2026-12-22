@@ -7,6 +7,7 @@ create table if not exists `users` (
     `species`     varchar(32) default null,
     `email`       varchar(255) not null,
     `password`    varchar(255) not null,
+    `setup`       boolean not null default 0,
     `dob`         datetime not null,
 
     index(`id`),

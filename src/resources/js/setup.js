@@ -35,24 +35,16 @@ roleSelectCardPet.addEventListener('click', (e) => {
 nextButton.addEventListener('click', async (e) => {
     e.preventDefault();
     if (!hasRoleSelected) return;
-    const formData = new URLSearchParams();
-    formData.set('role', hasRoleSelected);
-    const putRole = await fetch('/setup/role', {
-        method: 'PUT',
-        body: formData,
-    });
+    const roleSelect = document.getElementById('roleSelect');
+    nextButton.style = "display: none;";
+    roleSelect.remove();
+    if (hasRoleSelected === "owner") {
+        const r = await fetch('/setup/owner', {
+            method: 'PUT'
+        });
 
-    if (putRole && putRole.ok) {
-        const nextRequest = await fetch('/setup/' + hasRoleSelected);
-        if (!nextRequest || !nextRequest.ok) {
-            console.debug('could not fetch next request');
-            return;
+        if (r.ok) {
+            window.location.reload();
         }
-
-        const data = await nextRequest.text();
-        console.debug(data?.length)
-    } else {
-        console.debug('could not fetch /setup/role');
-        console.debug(putRole);
     }
-})
+});
