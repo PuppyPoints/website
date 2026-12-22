@@ -18,7 +18,7 @@ async function buildServer(): Promise<express.Express | null> {
 
     return app;
   } catch (e) {
-    console.error(e)
+    console.error(e);
   }
 
   return null;

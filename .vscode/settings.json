@@ -1,0 +1,7 @@
+{
+    "editor.tabSize": 2,
+    "editor.formatOnSave": true,
+    "telemetry.feedback.enabled": false,
+    "html.format.enable": false,
+    "js/ts.format.semicolons": "insert"
+}

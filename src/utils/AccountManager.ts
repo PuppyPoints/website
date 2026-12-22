@@ -10,7 +10,7 @@ export type Account = {
   email: string,
   password: string,
   dob: Date,
-}
+};
 
 export async function checkIfNameExists(display_name: string): Promise<boolean> {
   try {
@@ -19,7 +19,7 @@ export async function checkIfNameExists(display_name: string): Promise<boolean> 
 
     return account.length > 0;
   } catch (e) {
-    console.error(e)
+    console.error(e);
     return false;
   }
 }
@@ -40,7 +40,7 @@ export async function createUser(display_name: string, profile_name: string, pro
 
     return result !== null;
   } catch (e) {
-    console.error(e)
+    console.error(e);
   }
 
   return false;

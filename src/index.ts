@@ -34,7 +34,7 @@ async function bootServer() {
     app.all('/register', register);
     app.all('/login', login);
 
-    app.listen(parseInt(process.env.PORT?.toString().trim() || '8080'), () => console.log('PuppyPoints server is online'))
+    app.listen(parseInt(process.env.PORT?.toString().trim() || '8080'), () => console.log('PuppyPoints server is online'));
   } catch (e) {
     console.error(e);
   }

@@ -8,7 +8,7 @@ export default async function register(req: Request, res: Response): Promise<voi
         res.render('register', { error: null, });
         break;
       case 'POST': {
-        console.debug('Starting process to create user account')
+        console.debug('Starting process to create user account');
         const { email, password, dob, dname, pname, pronouns, species } = req.body;
         if (!email || !password || !dob || !dname || !pname) {
           const errormessage = `Missing required fields:${!email ? ' email' : ''}${!password ? ' password' : ''}${!dob ? ' date of birth' : ''}${!dname ? ' display name' : ''}${!pname ? ' profile name' : ''}`;
@@ -22,7 +22,7 @@ export default async function register(req: Request, res: Response): Promise<voi
         }
 
         await createUser(dname, pname, pronouns, species, email, password, new Date(dob));
-        res.redirect('/login')
+        res.redirect('/login');
         break;
       }
       default:
