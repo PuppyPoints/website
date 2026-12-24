@@ -13,7 +13,12 @@ if (!process.env.DB_PASSWORD) throw new Error(`Missing required env variable: DB
 
 async function bootServer() {
   try {
-    await createDatabaseConnection();
+    try {
+      await createDatabaseConnection();
+    } catch (e) {
+      console.error('ERROR: Could not connect to mysql database');
+    }
+
     const app = await server();
     if (!app) throw new Error('Could not build server');
 
