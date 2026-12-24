@@ -21,7 +21,12 @@ export default async function register(req: Request, res: Response): Promise<voi
           return res.status(403).render('register', { error: 'Profile name already exists' });
         }
 
-        await createUser(dname, pname, pronouns, species, email, password, new Date(dob));
+        const result = await createUser(dname, pname, pronouns, species, email, password, new Date(dob));
+        if (!result) {
+          res.status(500).send('Could not create profile');
+          break;
+        }
+
         res.redirect('/login');
         break;
       }

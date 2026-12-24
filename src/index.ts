@@ -10,6 +10,7 @@ bootServer();
 
 if (!process.env.DB_USER) throw new Error(`Missing required env variable: DB_USER!`);
 if (!process.env.DB_PASSWORD) throw new Error(`Missing required env variable: DB_PASSWORD!`);
+if (!process.env.SECRET?.trim().length) throw new Error(`Missing required env variable: SECRET!`);
 
 async function bootServer() {
   try {
