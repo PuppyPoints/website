@@ -23,7 +23,7 @@
             <div class="register-col-r">
               <input autocomplete="off" name="email" type="email" placeholder="Email">
               <input autocomplete="off" name="password" type="password" placeholder="Password">
-              <input autocomplete="off" name="dob" type="text" placeholder="Date of Birth">
+              <input autocomplete="off" name="dob" type="date" placeholder="Date of Birth">
             </div>
             <div id="pawprint">
               <img src="https://www.svgrepo.com/show/103325/pawprint.svg" width="48" alt="🐾" title="Pawbs">
@@ -32,7 +32,13 @@
               <hr class="mobile-seperator">
               <input autocomplete="off" name="dname" type="text" placeholder="Display Name">
               <input autocomplete="off" name="pname" type="text" placeholder="Profile Name">
-              <input autocomplete="off" name="pronouns" type="text" placeholder="Pronouns">
+              <input autocomplete="off" list="pronounsSuggested" name="pronouns" type="text" placeholder="Pronouns">
+              <datalist id="pronounsSuggested">
+                <option value="he/him">He/Him</option>
+                <option value="she/her">She/Her</option>
+                <option value="they/them">They/Them</option>
+                <option value="it/its">It/Its</option>
+              </datalist>
               <input autocomplete="off" name="species" type="text" placeholder="Species">
             </div>
           </div>

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PuppyPoints - Owner Dashboard</title>
+  <title>PuppyPoints - Dashboard</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -16,7 +16,6 @@
       <hr class="full">
       <nav>
         <a href="/activity" class="nav-link active">Activity</a>
-        <a href="/pets" class="nav-link">My Pets</a>
         <a href="/shop" class="nav-link">Shop</a>
         <a href="/settings" class="nav-link">Settings</a>
       </nav>
@@ -24,7 +23,7 @@
     <main class="dashboard">
       <div class="header">
         <div>
-          <h1>Owner Dashboard</h1>
+          <h1>Dashboard</h1>
           <p>Manage your pets and their PuppyPoints!</p>
         </div>
         <img class="paw" src="https://www.svgrepo.com/show/103325/pawprint.svg" alt="Paw print" />
@@ -39,61 +38,42 @@
         <h3>Your Pets</h3>
 
         <% if (pets.length === 0) { %>
-          <p>You haven't registered any pets yet.</p>
+          <p>You haven't registered any pets yet. Invite one now!</p>
+          <div class="pet-item">
+            <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+              <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" id="svgrepo-336636">
+                <path d="M16 6H8C6.89543 6 6 6.89543 6 8V16" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 42H8C6.89543 42 6 41.1046 6 40V32" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M32 42H40C41.1046 42 42 41.1046 42 40V32" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M32 6H40C41.1046 6 42 6.89543 42 8V16" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M32 24L16 24" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M24 32L24 16" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </symbol>
+            </svg>
+            <svg aria-hidden="true" id="addNewPetSVG"><use href="#svgrepo-336636" /></svg>
+          </div>
         <% } else { %>
           <div class="pet-list">
             <% pets.forEach(pet => { %>
               <div class="pet-item">
-                <div>
-                  <strong><%= pet.dname %></strong>
-                  <p><%= pet.species %></p>
-                  <p><strong><%= pet.points %> PP</strong></p>
+                <div class="pfp-container">
+                  <img src="/img/paw.svg" alt="">
+                </div>
+                <strong>Mutt</strong>
+                <p>Trash</p>
+                <div id="point-counter">
+                  <p id="point"><strong>37 PP</strong></p>
+                  <form action="/blaj" method="post">
+                    <button type="submit" id="downvote">👎</button>
+                  </form>
+                  <form action="/blaj" method="post">
+                    <button type="submit" id="upvote">👍</button>
+                  </form>
                 </div>
               </div>
             <% }) %>
           </div>
         <% } %>
-      </div>
-
-      <div class="content-card">
-        <h3>Register a New Pet</h3>
-        <p>Add another pet to your PuppyPoints account.</p>
-
-        <form action="/owner/pets/register" method="POST">
-          <div class="form-fields">
-            <input type="text" name="dname" placeholder="Pet Display Name" required>
-            <input type="text" name="species" placeholder="Species" required>
-            <input type="text" name="pronouns" placeholder="Pronouns">
-            <button type="submit">Register Pet</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="content-card">
-        <h3>Manage Pet Points</h3>
-        <p>Give points to your pets or revoke points when necessary.</p>
-
-        <form action="/owner/points" method="POST">
-          <div class="form-fields">
-            <label for="pet">Select a Pet</label>
-            <select name="petId" id="pet" required>
-              <option value="">Choose a pet...</option>
-              <% pets.forEach(pet => { %>
-                <option value="<%= pet._id %>">
-                  <%= pet.dname %> - <%= pet.points %> PP
-                </option>
-              <% }) %>
-            </select>
-            <label for="amount">Points</label>
-            <input type="number" id="amount" name="amount" placeholder="Amount of points" min="1" required>
-            <label for="action">Action</label>
-            <select name="action" id="action" required>
-              <option value="give">Give Points</option>
-              <option value="revoke">Revoke Points</option>
-            </select>
-            <button type="submit">Apply Points</button>
-          </div>
-        </form>
       </div>
     </main>
   </div>
