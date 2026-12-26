@@ -54,6 +54,17 @@ hr.mobile-seperator {
   display: none;
 }
 
+input {
+  padding: 5px;
+  border: 2px solid #acabab;
+  border-radius: 2px;
+  outline: none;
+}
+
+input:focus {
+  border: 2px solid rgb(241, 151, 166);
+}
+
 @media (max-width: 485px) {
   div.register {
     width: 250px;
@@ -100,7 +111,6 @@ div.login {
 }
 
 #login-header {
-  font-size: large;
   font-weight: bolder;
   text-align: center;
 }
@@ -131,8 +141,15 @@ div#login-register a {
 div#login-submit {
   margin-top: 15px;
   position: relative;
-  left: 20%;
-  width: 20%;
+  width: 50%;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+div#login-submit button {
+  width: 50%;
+  font-weight: bold;
 }
 
 @media (max-width: 400px) {
