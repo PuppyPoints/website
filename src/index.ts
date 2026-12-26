@@ -31,7 +31,7 @@ async function bootServer() {
       } else {
         const account = await getAccount(req.cookies.sessionId?.toString().trim() || null);
         if (account === null) return res.redirect('/login');
-        if (account.setup === false) {
+        if (!account.setup) {
           res.render('setup', {
             account,
           });
