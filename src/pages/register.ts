@@ -5,7 +5,7 @@ export default async function register(req: Request, res: Response): Promise<voi
   try {
     switch (req.method.toUpperCase()) {
       case 'GET':
-        res.render('register', { error: null, });
+        res.render('auth-landing/register', { error: null, });
         break;
       case 'POST': {
         console.debug('Starting process to create user account');

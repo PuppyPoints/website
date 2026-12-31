@@ -5,7 +5,7 @@ export default async function login(req: Request, res: Response): Promise<void> 
   try {
     switch (req.method.toUpperCase()) {
       case 'GET':
-        res.render('login', { error: null, });
+        res.render('auth-landing/login', { error: null, });
         break;
       case 'POST': {
         const { email, password } = req.body;
